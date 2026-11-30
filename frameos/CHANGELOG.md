@@ -2,6 +2,62 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.11.17 (2026-11-30)
+
+### New features
+
+- ESP32 frames can now hold up to 256 scenes, and the on-frame scene list only builds the entries near the screen so large scene sets stay usable.
+- New motion support for ESP32 boards with accelerometers: scenes can react to tilt, flick, shake and orientation, with new samples such as Sand, Marble maze and Spirit level.
+- Sticky frames can auto-rotate their picture upright, and holding UP + DOWN together now locks the screen for one-handed use.
+- ESP32 frames now support Bluetooth LE keyboards and mice, with pairing available from the frame page.
+- Scenes can now play simple tones with `frameos.tone()`. Reminders and To-do due times can wake the frame and make a sound.
+- The ePub reader is now a fuller book reader with bookmarks, highlights, notes, reading stats, exports and free-book support. A new Book highlights sample shows ePub highlights as full-screen quotes.
+- Added new sample scenes, including Writing, Garmin health/running dashboards, Stocks, Transit departures, NASA picture of the day, On this day, Todoist, Notion, Google Tasks, Strava, Medication reminder, Life counter, daily Nonogram and Emergency card.
+- Edge swipes are easier to trigger: they can use the scene’s edge setting or a quick swipe within about one fifth of the screen. Swiping down from the top now opens the frame settings page.
+- Frame settings on the frame are now split into section pages, with a “Current scene” row at the top.
+- Raspberry Pi OS setup hotspots can now open the setup page automatically on a phone after joining Wi‑Fi.
+- A frame with no HTTP access key now creates one itself, so the control QR code link works on fresh installs.
+- Linux/Raspberry Pi frames now pick up USB keyboards and mice plugged in after the runtime has already started.
+- The Windows 98 layout sample can open Start from the keyboard.
+- The store now has a Video shelf, and video scenes have been moved out of Photos and Art & galleries.
+- The Terminal app now reports the FrameOS version and frame/about information.
+- The admin UI’s frame settings pages now include “Jump to” links at the top for faster navigation.
+- The Assets panel now has upload icons on the root folder, uses fill-and-crop by default, and offers “Install as scene” beside asset preview/play controls.
+- Split-screen-linked scenes stay visible in the scene list and are marked as linked.
+- Firmware update flows now show what version will be installed, and FrameOS can require intermediate upgrade stops when an update must not skip a release.
+- Self-hosted backends now track which FrameOS releases have run on the database, so required backend upgrade stops can be enforced safely.
+
+### Bug fixes
+
+- AI-added scenes are now added to the frame’s scene set instead of replacing the frame’s existing scenes.
+- ESP32 scene pulls are now repeatable: if a frame asks again from the same base, it receives the same patch instead of a larger unexpected payload.
+- ESP32 frames now log a clear message when a scene set is larger than that firmware can hold, including how many scenes to remove or which version adds more capacity.
+- Cloud-linked ESP32 frames now preserve the held voice button/key event that woke the frame, so voice input is not lost on wake.
+- ESP32 deep-sleep wake is much faster, Wi‑Fi reconnect is faster, and the Sticky’s TF card mounts again after wake.
+- E1004 cloud uploads avoid the SD-card command delay, avoid an enrollment boot loop, and wait correctly for slow frames during uploads.
+- Mouse movement over scaled UIs now keeps the expected speed.
+- Windowed desktop scenes now draw the selection rectangle under windows, and a lost press no longer leaves the UI stuck as pressed.
+- Relayed keys and buttons now find the UI even when handled in a fresh process.
+- Scene previews sent to an ESP32 now patch into the saved scene list without dropping the other scenes.
+- Scenes shown by split layouts are kept in the scene list instead of disappearing.
+- Renamed asset uploads no longer create duplicate rows in the Assets panel.
+- `frameos.pixels` now preserves the margin for short grids.
+- Weather year, Sun and moon, and World clock sample checks no longer require live network data during repository validation.
+
+### Maintenance
+
+- Added tests for ESP32 motion events, Bluetooth HID reports, tones, voice-hold handling, scene-store limits, upgrade stops, screen locking, setup hotspot behavior and server-rendered tones.
+- Added documentation for accelerometer events, tones, book highlights, upgrade stops, ESP32 memory/image size and the larger scene store.
+- Release publishing now includes the required upgrade-stop table with release assets.
+- ESP32 firmware size reporting and documentation were updated for the 256-scene image.
+- The renderer/runtime now uses 64-bit cache keys for scene caching.
+- Build, CI and visual test snapshots were updated for the new settings pages, assets panel and generated contracts.
+
+### FrameOS Cloud
+
+- The cloud flasher now follows required intermediate upgrade stops and shows what version an update will install.
+- Cloud
+
 ## 2026.11.16 (2026-11-28)
 
 ### New features
