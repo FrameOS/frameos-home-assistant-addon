@@ -2,6 +2,59 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.0 (2026-12-04)
+
+### Before you update
+
+**Compiled scenes are gone.** FrameOS 2026.12.0 is the first release without compiled (Nim) scenes and without per-frame source builds: every deploy installs the released binary, and every scene runs in the interpreter. They were deprecated since 2026.9 and every release since has said so.
+
+- A scene that still carries Nim (a Nim code node, an app with only `app.nim`, a `source` node) keeps working as far as the interpreter can take it: the rest of the scene renders, and the Nim parts log that they need converting. Open the frame and press **Convert all** in the Scenes panel (or **Convert scene** on one scene), check the result and save. The converter is FrameOS Cloud's, free to use without an account: https://scenes.frameos.net/nim-converter takes a `scene.json` too.
+- Frames set to "Build from source" are deployed with the release binary from now on.
+- A frame on an OS no release is built for (Debian / Raspberry Pi OS bullseye) can no longer get a full deploy: upgrade it to bookworm or newer. Scene and settings deploys still reach it.
+
+### New features
+
+- Scenes now run through the interpreted runtime instead of compiled scene binaries. Updating should make deploys simpler and removes the old “compiled scene” path; existing Nim/compiled scenes are flagged for conversion rather than run directly.
+- Touch scrolling feels smoother: flicked boxes glide and ease to a stop, and the scene switcher keeps its frames while scrolling.
+- The “Archive films” sample now behaves like a film player instead of a next-button slideshow.
+- Added a Samsung EMDX display driver that sends each rendered picture to the display over the network.
+- Added an Android frame host app, including Android display/touch support and release APK/App Bundle builds.
+- Added ESP32 support for classic no-PSRAM boards as thin clients, plus partial refresh support for the GDEW075Z08 black/white panel.
+- Added support for the Espressif ESP-Mosaico / ESP32-S31, including accelerometer, microphone, and speaker support.
+- Added XTEINK X4 Pro support as a standalone frame, including panel batch detection, touch, battery gauge, frontlight, and TF-card access over a 1-bit SD bus.
+- ESP32 frames can now wake from deep sleep by touching the E1003 glass.
+- ESP32 frames now gather button/key presses before rendering on slow e-paper panels.
+- Self-hosted backends can set an ESP32 frame’s time zone without wiping a time zone configured on the device console.
+- Self-hosted backends can use a CA bundle from `FRAMEOS_CA_FILE` for TLS connections.
+
+### Bug fixes
+
+- Fixed a rendering issue where solid-fill edge pixels could be stored differently from kept fills.
+- Fixed the panel schedule “Enable schedule” switch being ignored.
+- Fixed frame sync so a disabled schedule, and disabled schedule entries, stay disabled when pushed back to a frame.
+- Fixed ESP32 font handling so the fonts folder on flash is only requested again after it changes.
+- Fixed ESP32 no-PSRAM boards so they still check in between picture pulls.
+- Fixed ESP32 panic wake logging so the wake line says where the firmware stopped.
+- Fixed an ESP32 time-zone settings case where an unset backend time zone could clear a console-provisioned zone.
+- Fixed TLS session handling around resumption after a refused connection.
+- SD-card image handling now runs filesystem checks for FAT partitions.
+
+### Maintenance
+
+- Removed the compiled-scene generator, compiled scene fixtures, and related source-build plumbing now that scenes run in the interpreter.
+- ESP32 firmware builds now cover more platforms in CI, including classic ESP32, ESP32-C3, ESP32-S3 32 MB layouts, and ESP32-S31.
+- ESP32 firmware size and speed work landed, including QuickJS hot-function placement, link-order updates, veneer-call work, and smaller shared tables.
+- Release builds now include Android frame artifacts suitable for Google Play distribution.
+- Refreshed Raspberry Pi Buildroot base image manifests and cross-toolchain image digests.
+- Added scroll benchmarking for fast panels and expanded frame bench coverage for remote USB/network-connected boards.
+- Synced updated time-zone data.
+- Updated hardware, ESP32 image-size, Android frame, scene, touch, and UI documentation.
+
+### FrameOS Cloud
+
+- The hosted cloud flasher has live support for the new ESP32 targets added in this release.
+- Scene store pages now have clearer titles and indexing data, making shared scenes easier to find.
+
 ## 2026.11.17 (2026-11-30)
 
 ### New features
