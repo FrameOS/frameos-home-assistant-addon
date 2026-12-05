@@ -2,6 +2,36 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.1 (2026-12-05)
+
+### New features
+
+- Added ESP32 firmware and admin UI support for the **Waveshare ESP32-S3-RLCD-4.2**:
+  - 4.2" 400×300 black-and-white reflective LCD support.
+  - On-device rendering on ESP32-S3 with 16 MB flash / 8 MB PSRAM.
+  - BOOT and KEY button mapping, including voice chat on BOOT long-press.
+  - Battery sensing and microSD asset storage preset wiring.
+- Added support for newer **Seeed reTerminal Sticky** boards whose 3.97" e-paper glass uses an **SSD2677** controller. The firmware probes the panel and uses the right driver automatically.
+- The frame runtime now treats reflective LCD panels as both **fast** and **paper-like**, so apps see the correct `app.frame.fast`, `paper`, and `color` values on the RLCD board.
+- The admin UI device lists now include the RLCD panel and the SSD2677 3.97" panel option for ESP32 setups.
+
+### Bug fixes
+
+- Voice chat controls now appear for more microphone-equipped ESP32 presets, including the **Waveshare ESP32-S3-Touch-AMOLED-1.75**. The web UI and iOS app microphone detection lists are now checked against the backend presets.
+- Android frame APK signing is more tolerant of newer Android build tools, avoiding a release failure caused by changed certificate output formatting.
+
+### Maintenance
+
+- Added firmware and backend tests for the new RLCD/ST7305 display support.
+- Added firmware and backend tests for the reTerminal Sticky SSD2677 panel path.
+- Added tests to keep microphone-capable hardware presets in sync across the backend, web UI, and iOS app.
+- Updated ESP32, button, real-time rendering, and voice chat documentation.
+
+### FrameOS Cloud
+
+- The hosted ESP32 browser flasher now includes the Waveshare ESP32-S3-RLCD-4.2 preset.
+- Cloud voice chat controls now recognize the same microphone-capable presets as the backend.
+
 ## 2026.12.0 (2026-12-04)
 
 ### Before you update
