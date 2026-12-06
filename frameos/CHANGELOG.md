@@ -2,6 +2,39 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.2 (2026-12-06)
+
+### New features
+
+- ESP32-S3 frames can now act as a USB disk for displays that read images from a USB stick. This adds generic `usb.disk` support plus Samsung EM32DX USB presets, with settings for the folder, filename pattern, replug delay, image size, and display inks.
+- Samsung EM32DX can now be used in three FrameOS modes: over the network, as a USB-disk display rendered on the ESP32, or as a USB-disk thin client rendered by the backend.
+- Self-hosted virtual frames can now drive Samsung EMDX network e-paper displays. The backend renders the scene, dithers it to the display’s Spectra 6 inks, serves it to the display, retries while the display is asleep, and records battery metrics.
+- The Gallery app category list now includes “Claude Monet 5.5” and “Noble Beasts”.
+- The frame admin UI adds USB-disk display options for supported ESP32-S3 setups.
+
+### Bug fixes
+
+- reTerminal Sticky auto-rotation is corrected: portrait mode is no longer upside down.
+- Samsung EM32DX handling now uses the display’s portrait glass size, with landscape handled by rotation, improving fit and orientation.
+- Spectra 6 / EMDX-style renders now pass the display’s ink information through server-side rendering, so color fitting and previews better match the real panel.
+- USB-disk image transfer is more robust: large pictures can be sent in chunks, and refused transfers now report a reason.
+- USB scene uploads larger than 512 KB are now handled as a single compressed upload instead of failing because of the size limit.
+- Samsung EMDX displays without Wake-on-LAN are retried while they wake up, and their battery state is read when available.
+- Device enrollment pages now explain when a code is wrong or expired instead of showing only an error code.
+- Admin actions that require a fresh sign-in now resume correctly after `/login/reauth`.
+
+### Maintenance
+
+- Added USB-disk firmware components, documentation, and host tests for the ESP32 display stack.
+- Added backend tests for USB-disk rendering, virtual Samsung EMDX displays, Samsung MDC communication, and ESP32 cloud/settings contracts.
+- Pinned the new ESP32-S3 TinyUSB dependency used by USB-disk mode.
+- Updated generated driver bindings so display drivers can report battery state.
+
+### FrameOS Cloud
+
+- Cloud rendering now treats Spectra 6 / EMDX-style displays as Spectra 6 panels, improving cloud-rendered colors.
+- Cloud-flashed USB-disk / Samsung EM32DX presets can use the new device-side USB-disk support when the frame firmware is updated.
+
 ## 2026.12.1 (2026-12-05)
 
 ### New features
