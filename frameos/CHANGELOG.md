@@ -2,6 +2,46 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.3 (2026-12-14)
+
+### New features
+
+- JavaScript apps can now draw more of what built-in apps draw: canvas output, text, split layouts, images, QR codes, video stills, screenshots, and images passed between or kept by apps.
+- One-app scenes are supported across the runtime, editor, templates, store downloads, browser previews, and ESP32 scene handling. In the scene editor, these scenes show a simpler settings form and a “Main app” picker.
+- JSX apps can opt into a retained component tree with component state, including hooks such as `useState`.
+- ESP32 frames get more power controls: the deep-sleep “sleep mark” overlay can be turned off, and supported boards can idle lower by slowing the S3 CPU while waiting, resting the radio on battery, and powering down the microphone chip.
+- ESP32 setup and flashing are smoother: the setup page is simpler, starter scenes can be picked while adding a board, and the USB flasher can push a new scene set to a board that already has scenes, with progress shown.
+- Store and sample scenes are now packaged with their app files alongside `scenes.json`, making one-app scenes and sample installs easier to preserve and update.
+- The scene/store UI can show publisher names and badges, and store scene requirements now include video when a scene declares it.
+- Self-hosted backends can deploy adopted Android frames through the frame’s admin API instead of requiring shell/SSH access.
+
+### Bug fixes
+
+- SD card slideshows in random order now show every image once per round, and keep that order across deep sleep.
+- ESP32 long-press timing is now consistent whether the press comes from the frame, HTTP, cloud commands, the console, or a Bluetooth mouse.
+- ESP32-S3 restarts now wait for data-cache preload work to finish before ESP-IDF disables the cache.
+- The scene page’s open preview now follows your edits live instead of continuing to run an older copy.
+- Adopted Android frames no longer try to deploy over SSH, and deploys avoid pushing an old rotation back to a frame that has since been turned.
+- On Windows-style desktops, opening a built-in scene over another scene keeps it inside the intended window.
+- ESP32 scene-store scanning now remembers scenes even when they came from no store listing.
+- Scene permission checks now detect apps that request direct frame file access through `storage: "files"`.
+- Typed scene settings are saved as JSON numbers and booleans instead of stringifying values that should remain typed.
+
+### Maintenance
+
+- ESP32 firmware size was reduced by moving repeated e-paper driver send sequences into shared tables, refreshing link order, and removing XML parsing from the ESP32 runtime image.
+- ESP32 app startup is a little faster because QuickJS garbage collection no longer runs in the middle of app compilation.
+- ESP32 settings handling was consolidated into one generated settings table, with broader tests for defaults, console settings, cloud/backend pushes, and device reports.
+- The Linux runtime’s local stores are more compact, and metrics now report what those stores contain to make long-running frames easier to diagnose.
+- Repository samples, scene-app fixtures, runtime API docs, JSX docs, scene-store docs, and idle-power notes were expanded.
+- CI, release, cross-toolchain, benchmark, and end-to-end deploy test infrastructure was refreshed.
+
+### FrameOS Cloud
+
+- Saved scenes now show as saved immediately after saving, without needing a page reload.
+- When adding or flashing an ESP32 from the cloud, you can pick starter scenes and see USB scene-push progress.
+- Cloud store pages can show publisher pages, names, and badges.
+
 ## 2026.12.2 (2026-12-06)
 
 ### New features
