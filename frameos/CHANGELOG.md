@@ -2,6 +2,46 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.4 (2026-12-15)
+
+### Before you update
+
+**Chromium screenshots are going away.** The Chromium screenshot scene, which shows a picture of a web page, and the app behind it are no longer offered: not in the samples, the scene store, the editor's app list or the scene AI. A later release will remove the app.
+
+- Scenes that already use it keep working in this release, and you can still edit them.
+- There is no replacement in FrameOS. If you depend on one of these scenes, take the screenshot on another machine, put it at a web address, and show it with the **Image from URL** scene. How to set that up with a small server on your network, for any frame: https://github.com/FrameOS/frameos/blob/main/docs/web-page-on-a-frame.md
+
+### New features
+- ESP32 firmware now supports the Good Display ESP32-133C02 13.3" Spectra 6 board preset, including its dual-chip-select panel, SD card pins, and three hardware buttons.
+- Android-based frames have a friendlier first start: they can offer sample scenes and cloud linking during setup.
+- Android-based frames now rotate their settings UI with the picture orientation.
+- The native Android app has been added, with sign-in support for both self-hosted and cloud accounts and web sign-in return via Android App Links.
+- The iOS app now shows frame update information where frame owners can find it.
+
+### Bug fixes
+- ESP32 JavaScript scenes now stop runaway execution before exhausting the stack; this fixes layouts such as Agenda hitting “stack overflow” on embedded frames.
+- ESP32 restarts are safer around e-paper refreshes: a restart waits for the refresh already running, but does not wait unnecessarily for a queued picture that will be dropped.
+- ESP32 restarts no longer wait for a time sync they already have.
+- The 13.3" Spectra 6 e-paper driver has a Good Display-specific refresh path, avoiding the wrong refresh sequence for that board.
+- High-active buttons on the Good Display ESP32-133C02 are handled correctly for polling, pull resistors, sleep, and wake.
+- Linux runtime animation rendering now uses the animation’s stated frame rate instead of guessing it.
+- The native iOS app no longer crashes on the “Confirm it is you” re-authentication screen, and confirming in the browser keeps the correct app session.
+- Scene/app pickers, scene AI, and MCP app listings no longer offer the retired Chromium Screenshot app for new scenes. Existing scenes that already use it can still load its source and keep working.
+- When scene AI edits an existing scene, it is allowed to keep a retired app already present in that scene instead of removing it because it is no longer offered.
+
+### Maintenance
+- Sample scenes that were already single-app scenes were rewritten into the newer one-app scene format.
+- The Chromium Screenshot sample was removed from the bundled sample catalog; documentation now points users toward showing web pages with a screenshot server and Image from URL.
+- Cross builds now strip binaries with the target toolchain’s own `strip`, and release armhf builds are cross-compiled instead of depending on a 32-bit-capable runner.
+- Android app CI was added, including shared contract tests, build/lint checks, and emulator tests on supported Android versions.
+- Additional ESP32 host tests cover refresh queue behavior and the Good Display 13.3" panel sequence.
+- Mobile app shared contracts and fixtures were expanded, including frame update data shared with iOS and Android.
+- Release, npm, and pull request workflows received pinned action/tooling updates and reliability fixes.
+
+### FrameOS Cloud
+- Android app web sign-in through cloud.frameos.net now returns through a verified Android App Link.
+- No other notable user-visible cloud changes in this release.
+
 ## 2026.12.3 (2026-12-14)
 
 ### New features
