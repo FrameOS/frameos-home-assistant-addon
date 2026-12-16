@@ -2,6 +2,44 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.5 (2026-12-16)
+
+### New features
+
+- Added the **Mega weather** sample scene: a one-page weather dashboard for a single location.
+- The **Fonts** sample now has a **Get** button on each font row, and font downloads are queued.
+- The **Android frame app** now supports Android’s own display scaling, selectable layouts, the new Pocket reader layout, edge swipes, and self-updates.
+- **XTEINK X4 Pro** support is improved with touch, Home key, light key/frontlight controls, and shared Pocket reader layout support.
+- The **Android and iOS phone apps** can now add frames by link code, adopt an existing frame, or create a virtual frame.
+- The **Android phone app** now includes frame pages with live updates, FrameOS updates, scenes, layouts, frame settings, schedules, button mappings, files, logs, metrics, photos, AI chat, settings, and Add scene.
+- Frame settings now show a layout’s settings directly under the selected layout, and the on-frame number pad fits better.
+- AI chat replies can now be reported from the web UI and the phone apps.
+
+### Bug fixes
+
+- The **ePub reader** downloads books from Standard Ebooks and Project Gutenberg again.
+- The **ePub reader 2.0.3** keeps the library layout visible around the library, and removes it while a book is open.
+- Android frames no longer reopen to a black screen after the app was closed.
+- Thirteen picture sample scenes now keep their colors on color e-paper.
+- The frame-side Scene store now asks for the newest store scene version that the frame’s current FrameOS can run, instead of trying a too-new version.
+- ESP32 frames can reach HTTPS hosts that only speak **TLS 1.3**, including Garmin’s Personal API; the ESP32-S31 path is covered too.
+- ESP32 certificate roots were extended so hosts using newer SSL.com chains, including Project Gutenberg, can be reached.
+- XTEINK X4 Pro fixes include working touch detection, working Home/light keys, no slow first minute, and avoiding conflicts with the charger status line.
+
+### Maintenance
+
+- Added Android phone app release builds, Play bundle support, release signing checks, and broader emulator UI coverage.
+- Added automated Android app screen tours against a test backend.
+- Added tests for Mega weather, compatible Scene store installs, ESP32 TLS/session behavior, extra CA roots, XTEINK X4 Pro behavior, frontlight presets, and button-map migrations.
+- Updated Android, iOS, scene guide, Scene store, button, mobile app, and Play listing documentation.
+- Updated release and Docker publishing automation, benchmark tooling, and UX bench assets.
+
+### FrameOS Cloud
+
+- Cloud-linked frames using the Scene store are offered the newest scene version their installed FrameOS can run.
+- The cloud flasher can show the Wi-Fi password and offers a time zone list.
+- AI chat replies can be reported from the cloud web UI and phone apps.
+
 ## 2026.12.4 (2026-12-15)
 
 ### Before you update
