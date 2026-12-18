@@ -2,6 +2,40 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.6 (2026-12-18)
+
+### New features
+- Experimental e-paper waveform settings are now available for supported e-paper panels, including Fastwave, Spectra 6 fast refresh, Pulse, and custom option text. These settings can be carried through provisioning, live frame settings, the self-hosted admin UI, and the mobile app contracts.
+- ESP32 frames can update themselves from the frame’s Updates page, including frames that are not currently managed by a backend “plane”.
+- The frame’s built-in screens are now system apps, including the scene switcher, scene settings, and status screen.
+- Locking a frame now pauses the scene underneath the lock screen, so the locked screen can sleep instead of continuing to run the hidden scene.
+- Code nodes have new JavaScript time helpers for formatting, parsing timestamps, and reading the current time.
+- X4 Pro frames now show charging state for the battery, and the light follows brightness drags more directly.
+
+### Bug fixes
+- ESP32 frames that lose network connectivity should rejoin the network more reliably, and calendar scenes keep their events through the outage.
+- ESP32 frames with an SD card can now render much larger calendar feeds; a 6 MB feed is covered by tests.
+- Sideways Seeed reTerminal E1004 frames use less memory and render faster, avoiding restarts seen with large rotated canvases.
+- Cached photos that are too large to fit in memory now keep the previous photo instead of changing to a broken or empty image.
+- The Pixel art sample no longer allocates an unnecessary canvas on color e-paper, and its grid now grows to the largest size that fits.
+- Scene names in the scene list keep their fitted size, fixing repeated re-fitting while scrolling on round panels.
+- JavaScript/TypeScript scenes that run out of memory or are too large now fail more cleanly instead of taking down more of the runtime.
+- ESP32 scene/state storage is more cautious when space is tight: it frees state room earlier, refuses unsafe writes when an index cannot be read, and avoids rewriting a broken index as the whole set.
+- The ESP32 scene store no longer flickers while checking free heap space.
+- X4 Pro Home button handling was tightened so Home only goes home.
+- The self-hosted backend now preserves e-paper waveform and waveform option settings reported from the frame page, so the next deploy keeps the frame’s chosen setting.
+
+### Maintenance
+- ESP32 firmware received several size and memory optimizations, including C implementations for input, event rules, style/UI handling, and system screens.
+- The graph/runtime path was simplified: built-in graph apps now run through the JavaScript graph interpreter, and legacy Nim app-loader/compiler code was removed.
+- QuickJS/TypeScript support was updated with additional out-of-memory handling.
+- Security-related dependency updates were applied for cross-spawn, css-what, glob, minimatch, node-forge, semver, and filelock.
+- Release and CI reliability improved with Android build retries, iOS job reruns when GitHub cannot allocate a Mac, and expanded ESP32, waveform, storage, and layout bench tests.
+
+### FrameOS Cloud
+- Cloud-linked ESP32 frames can use cloud-hosted release firmware manifests/downloads for OTA update flows.
+- Cloud-managed frame settings now include the new experimental e-paper waveform and waveform options.
+
 ## 2026.12.5 (2026-12-16)
 
 ### New features
