@@ -2,6 +2,69 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.7 (2026-12-21)
+
+### New features
+- Added frame-wide sound support: volume, mute, audio output selection, microphone enable/disable, and input gain can now be managed from frame settings and are applied live on supported frames.
+- Raspberry Pi frames can now play audio, including video soundtracks, scene sounds, and selectable outputs such as HDMI, headphone jack, USB, or Bluetooth/ALSA devices.
+- ESP32 audio support was added for boards with codecs, including MP3/WAV playback, internet radio streams, recording, volume control, and microphone routing.
+- Browser preview, playground, and Android frame preview now support scene audio; the browser preview can also record from the page microphone for recording-capable scenes.
+- Added new audio-focused sample scenes: Mixtape, Internet radio, Voice memos, and an Audio shelf.
+- Added 26 Watch faces, with analog and digital designs that fill the panel and respect rounded display corners.
+- Added Tin Can Rally, a kart-racing sample with cups, time trials, and challenges.
+- Added new integration samples: Philips Hue, Plex, WLED, Home Assistant thermostat, Formula 1, Bluesky, Budget for YNAB, and Electricity prices.
+- Plex and Jellyfin samples can now play movies on Raspberry Pi frames.
+- Added a Bluesky client sample with sign-in.
+- Added an “Upload to frame” scene for sending files from a phone to a frame.
+- Scenes now receive the panel corner radius, so apps and layouts can keep content clear of rounded glass corners.
+- Scrollable boxes, windows, sprites, and desktop-style layouts have faster incremental rendering paths, so dragging and scrolling should feel smoother on capable frames.
+- Raspberry Pi frames can now use Bluetooth keyboards and mice through BlueZ on the frame page.
+- Added support for the Waveshare ESP32-S3-Touch-AMOLED-2.06 watch board.
+- Added support for the PicPak 4.2" black/white/yellow/red e-paper glass and board preset.
+- Added ESP32 support for Samsung EM32DX displays over the network, including display battery and network standby reads over MDC.
+- Buildroot SD images for Raspberry Pi now enable onboard audio for the headphone jack and HDMI sound.
+- The frame admin UI has a new Sound section for supported frame audio settings.
+- The iOS and Android apps now include a battery sheet, and the web UI has an improved battery popover.
+- “Update all” now includes each frame’s pending scene updates.
+- Scene settings now include a scene picker at the top of the form.
+- The Scene switcher now has tile menus and favourites, and the Scene store marks scenes already installed on the frame.
+
+### Bug fixes
+- Fixed a drawing issue where an arc stroke could leave a seam at the next corner.
+- Fixed scenes placed in layout holes or windows touching a glass corner so they receive the correct corner information.
+- Fixed an interrupted render after a press/tap so the canvas is not incorrectly marked clean; the affected hole is redrawn on the next pass.
+- Fixed ESP32 animation timing so the next frame is scheduled from the render’s intended timing, including layout intervals.
+- Fixed ESP32 schedule scene switches so the scheduled scene appears in the current refresh instead of requiring a second refresh.
+- Fixed deep-sleeping battery ESP32 frames so wall-clock schedules fire when the frame wakes.
+- Fixed an ESP32 render-task idle wait that could spin while a scroll layer had rows queued ahead.
+- Fixed ESP32 no-PSRAM black/white partial updates for GDEW075Z08, reducing dirty boxes and improving DRAM headroom.
+- Fixed ESP32 scene removal when `/state` storage is full.
+- Fixed multiple ESP32 audio-player issues and reduced its memory footprint.
+- Fixed locked ESP32 frames so they sleep on battery and wake correctly to hardware keys on supported boards.
+- Fixed the Advance 7.0" scene-list flick and scrolled-list layer movement.
+- Fixed USB-disk display reads after a board is gone so the state reads as asleep rather than stale.
+- Fixed image decoding support for extended sequential JPEGs and run-length encoded BMPs.
+- Fixed picture decoding from already-held frame data so it no longer incorrectly counts against the ESP32 render deadline.
+- Fixed the Calculator sample so typed keyboard input works.
+- Fixed browser preview rendering of `<img>` pictures inside desktop windows.
+- Fixed the frame image loading spinner so it sits on the picture and stops correctly for cloud frames.
+- Fixed the Linux Android frame sound build.
+- Fixed runtime builds with GCC 14 and corrected ffmpeg argument handling when launching video playback.
+
+### Maintenance
+- Reworked the JSX/runtime rendering pipeline with a display list, retained app trees, memo/signal support, context/effects support, scroll layers, and more targeted damage tracking.
+- Added extensive tests for sound, recording, browser preview transfers, ESP32 audio, ESP32 logging, display drivers, schedule handling, rounded corners, scroll layers, and sample scenes.
+- Added documentation for audio, upload-to-frame, updated JSX/UI behavior, scene settings, scene switcher, USB-disk displays, video, and voice chat.
+- Improved ESP32 thin-client logging and kept classic ESP32 Wi-Fi code in IRAM.
+- Reduced ESP32 display-list flash usage and measured memory/rendering behavior across supported boards.
+- Improved build and release CI coverage for Android, ESP32 memory scenarios, Pixie image decoding, browser preview recording, and visual regression tests.
+- Updated backend/API contracts and mobile SDKs for battery forecasts, sound settings, microphone permissions, and reported frame sound capabilities.
+- Added a database migration for storing reported frame sound information on self-hosted backends.
+
+### FrameOS Cloud
+- Linked cloud frames can use upload.frameos.net to send files from a phone to a frame.
+- Public scenes announced in Discord’s `#new-scenes` now include the scene publisher.
+
 ## 2026.12.6 (2026-12-18)
 
 ### New features
