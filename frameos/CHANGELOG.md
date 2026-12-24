@@ -2,6 +2,50 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.8 (2026-12-24)
+
+### New features
+
+- Added a new color/dither choice: **FrameOS Neutral** or **FrameOS Warm**, with previews and server-rendered frames using the frame’s panel colors more closely.
+- Schedules can now run a **loop of scenes** until the next scheduled item, and can schedule the display to turn **off and back on**.
+- Voice control is more useful on-device: the voice key can act on the current screen first, then fall back to chat for actions like switching scenes, going home, opening settings, clearing a field, or typing text.
+- Added new sample scenes for **Home Assistant issues** and **Homey issues** that list problems found in those systems.
+- Added **Table of Contents** and **Text memos** sample layouts, plus broader render-scale support across sample scenes and Voice memos.
+- Service keys are easier to reuse: save a key such as `todoist.token` once, grant it to scenes that need it, and reference it from scene fields.
+- Scenes can now define **several layouts at once**, including a default layout, and the Scene Store has a **Latest** tab.
+- Browser previews of scenes now use the selected frame panel’s colors, so previews better match what the physical frame will show.
+- Added support for Waveshare’s round **1080×1080 HDMI LCDs** in 5", 7", and 8.2" sizes.
+- ESP32 firmware adds LittleFS support for new boards’ state partitions, better dimmed-screen power saving, and improved night behavior for Watch faces.
+- The reTerminal Sticky gains buzzer playback for audio scenes such as Internet radio, Voice memos, and Mixtape.
+- The frame settings UI now exposes the frame’s **Local API access key**, and cloud-linked setup points users to where to find it.
+
+### Bug fixes
+
+- ESP32 key presses now trigger one render instead of rendering twice.
+- Live video and camera scenes recover better: lagging cameras are reopened at the current time, early camera requests are retried, and live streams play more smoothly.
+- “Video from URL” no longer shows pause controls for live streams, and paused files show a clearer large pause mark.
+- To-do scenes have more room for text on narrow upright panels.
+- NASA Picture of the Day now centers full images correctly above the title bar.
+- Upload-to-frame scenes no longer show code while the frame has nowhere to save uploads.
+- Kept pictures now reserve preview/render memory correctly and leave room for their own decoding.
+- Scrolling lists move at the same apparent speed when a render scale is in use.
+- Service keys sent to frames are now limited to the keys a scene was granted, and backend-only service keys are no longer sent to frames.
+- Battery forecasts now use the frame’s recent drain rate instead of over-weighting the initial setup period.
+- SD card image starter scenes now map next, previous, and refresh keys to the expected actions.
+
+### Maintenance
+
+- Added and updated documentation for schedules, service keys, the Local API, HDMI panels, voice actions, video, scene layouts, and ESP32 behavior.
+- Expanded test coverage for ESP32 state storage, partial refresh, dim rendering, audio/buzzer playback, voice actions, service keys, HDMI panels, and server rendering.
+- Updated generated contracts and mobile SDK data for services, layouts, battery forecasts, e-paper waveforms, and cloud-frame communication.
+- Marked sample scenes with the minimum FrameOS version they require.
+
+### FrameOS Cloud
+
+- The cloud flasher has clearer starter choices, including “Best for Sticky”, “Real Applications”, premium layouts, and improved Wi‑Fi setup hints.
+- Cloud-linked frames better preserve their own on-device scenes during pushes and support larger scene sets on the frame.
+- Installing from a frame’s own screen works better alongside scenes that are not stored in the cloud.
+
 ## 2026.12.7 (2026-12-21)
 
 ### New features
