@@ -2,6 +2,52 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.9 (2026-12-27)
+
+### New features
+
+- **reTerminal Sticky frames can now use their temperature and humidity sensor in scenes**, with new sample scenes for room climate, comfort zone, desk weather station, and a climate clock.
+- Added a **PhotoPrism app and sample scene** for showing photos from your own PhotoPrism server.
+- The **Mixtape sample scene** can now open sound files from Files and play music from folders other than its original sample folder.
+- The **Webcam / RTSP sample** now works on cloud-managed frames.
+- The **Scene Store** now puts the latest scenes at the top of each category, and scene tiles more accurately show the permissions a frame will grant.
+- Scene previews in the admin UI are more useful: previews can open Home or Scene Settings with a selected layout, list scenes for any layout, and open Table of Contents chapters as one-scene previews.
+- Raspberry Pi setup now installs only the system packages needed by FrameOS’s own app catalog, reducing extra packages during setup.
+
+### Bug fixes
+
+- Fixed layout issues with `<yield />` inside blocks: yielded content now uses the space it is given instead of forcing a square, and sibling elements keep their intended height.
+- Fixed changing text leaking memory during rendering.
+- Scene secret values are now redacted in frame logs, including virtual-frame scene event logs and cases where the frame cannot know the secret value.
+- Frames on Wi-Fi networks without internet access now stay connected instead of falling back to the setup hotspot, and boot no longer waits for internet when “wait for network” is off.
+- Manually cloud-linked frames keep local network access enabled when expected.
+- Network video and sound streams now enforce the “Local network access” permission on every connection, not just the first one.
+- Scenes can no longer press buttons on the frame’s own settings page, and tap sounds only play when something was actually pressable.
+- Holding arrow buttons now walks through scenes in the same order shown by the scene list.
+- The on-frame Scene Store now installs and updates the scene you asked for.
+- Raspberry Pi frames no longer bring down the frame web server when handling a chunked request.
+- The Pi bootstrap installer now installs `ffmpeg` when the frame’s scenes need video, audio, or camera support.
+- ESP32 e-paper clocks that show seconds no longer write to flash every second.
+- ESP32 SPI reads now fail cleanly when a DMA buffer cannot be allocated instead of panicking.
+- ESP32 RGB LCD driver data is kept in internal RAM for better reliability.
+- ESP32 BMP decoding into a target image was fixed, including black Winamp skin images.
+- ESP32 LittleFS file opens now use less internal RAM.
+- reTerminal Sticky SSD2677 refresh handling is safer: high voltages are limited to 30 seconds at a time, and the final full refresh waits for a quiet second.
+- Image decoding is more robust: PNG sizes are checked correctly, interlaced GIFs keep their pixels, and deeply nested SVGs are bounded.
+- API tokens on self-hosted backends can no longer read the approval code for linking the backend to a cloud account.
+- Voice screen digests are now rate-limited like voice turns, preventing one frame from holding unbounded backend memory.
+- Server-side rendering now limits how much a scene can write to saved files and how much it can log during a render.
+- Upload relay handling now limits per-address memory use and slow readers.
+
+### Maintenance
+
+- ESP32 firmware received many size and memory reductions across JSON parsing, SVG reading, base64 handling, color profiles, layout, Wi-Fi/newlib linking, LittleFS, and ESP32-S31 builds.
+- ESP32 firmware diagnostics and tests were expanded, including clearer failure messages and additional checks for firmware size, JSON handling, SPI allocation failures, and signing/hash code.
+- Frame benchmarking was made more reliable, with better handling for board detection, reconnects, lost console bytes, scene-list behavior, and missing benchmark scores.
+- Buildroot cleanup was hardened so root cleanup removes runtime trees without following symlinks.
+- App catalog metadata was simplified by removing the old `apt` field from app `config.json` files.
+- CI and release builds now use the project
+
 ## 2026.12.8 (2026-12-24)
 
 ### New features
