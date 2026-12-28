@@ -2,6 +2,34 @@
 
 Release notes for the FrameOS Home Assistant add-on. Each add-on version ships the matching [FrameOS release](https://github.com/FrameOS/frameos/releases).
 
+## 2026.12.10 (2026-12-28)
+
+### New features
+
+- ESP32 frames using the Waveshare 7.5" B panel now have a **Partial refresh** setting: Auto, Type 1, Type 2, Type 3, or Off. This lets you tune or disable the panel’s quick black-and-white refresh behavior from frame settings and provisioning.
+
+### Bug fixes
+
+- Server-rendered scenes on self-hosted backends now write render errors into the frame log, including virtual frames. If a scene still produces an image but an app throws during render, the frame log should now show why.
+- Store scene updates now protect scenes you have edited. Updating from the Scene Store, the frame’s on-screen tools, or backend tools should no longer overwrite a store scene copy that has been changed locally.
+- Desktop frames now restore their windows after the FrameOS runtime restarts.
+- Android frames no longer treat read-only system images as fillable disks in metrics.
+- Self-hosted backends on Windows now include time zone data, fixing time zone lookups on systems without a native zone database.
+- ESP32 settings that require a restart are now saved before the restart happens, even if a previous save failed.
+- ESP32 firmware now clears the Wi-Fi driver’s old saved copy from NVS before Wi-Fi starts, avoiding stale Wi-Fi configuration being reused.
+
+### Maintenance
+
+- Added tests for ESP32 partial refresh provisioning and contract values.
+- Added tests for render-error logging on server-rendered and virtual frames.
+- Added tests around preserving edited store scenes, desktop window persistence, Android metrics, and ESP32 settings persistence.
+- Updated documentation for scene updates, server rendering, realtime rendering, scene layouts, Android frames, and the cloud frame settings contract.
+- Updated backend dependencies for Windows time zone support.
+
+### FrameOS Cloud
+
+- Cloud-rendered frames now log scene render errors from pictures rendered before a scheduled wake, so failures are easier to diagnose from the frame log.
+
 ## 2026.12.9 (2026-12-27)
 
 ### New features
